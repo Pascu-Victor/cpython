@@ -681,9 +681,17 @@ all_ins(PyObject* m)
 #ifdef F_GETOWN_EX
     // since Linux 2.6.32
     if (PyModule_AddIntMacro(m, F_GETOWN_EX)) return -1;
+#endif
+#ifdef F_SETOWN_EX
     if (PyModule_AddIntMacro(m, F_SETOWN_EX)) return -1;
+#endif
+#ifdef F_OWNER_TID
     if (PyModule_AddIntMacro(m, F_OWNER_TID)) return -1;
+#endif
+#ifdef F_OWNER_PID
     if (PyModule_AddIntMacro(m, F_OWNER_PID)) return -1;
+#endif
+#ifdef F_OWNER_PGRP
     if (PyModule_AddIntMacro(m, F_OWNER_PGRP)) return -1;
 #endif
 #ifdef F_GET_RW_HINT

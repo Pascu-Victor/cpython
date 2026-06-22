@@ -12,11 +12,19 @@ extern "C" {
 #include "pycore_pystate.h"
 
 #if defined(_Py_HAVE_PR_SET_VMA_ANON_NAME) && defined(__linux__)
+#  if !defined(__has_include)
+#    define _Py_MMAP_CAN_ANNOTATE 1
+#  elif __has_include(<linux/prctl.h>) && __has_include(<sys/prctl.h>)
+#    define _Py_MMAP_CAN_ANNOTATE 1
+#  endif
+#endif
+
+#if defined(_Py_MMAP_CAN_ANNOTATE)
 #  include <linux/prctl.h>
 #  include <sys/prctl.h>
 #endif
 
-#if defined(_Py_HAVE_PR_SET_VMA_ANON_NAME) && defined(__linux__)
+#if defined(_Py_MMAP_CAN_ANNOTATE)
 static inline int
 _PyAnnotateMemoryMap(void *addr, size_t size, const char *name)
 {
@@ -39,6 +47,10 @@ _PyAnnotateMemoryMap(void *Py_UNUSED(addr), size_t Py_UNUSED(size), const char *
 {
     return 0;
 }
+#endif
+
+#ifdef _Py_MMAP_CAN_ANNOTATE
+#  undef _Py_MMAP_CAN_ANNOTATE
 #endif
 
 #ifdef __cplusplus
